@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>भुगतान ट्रैकर | Payment Tracker</title>
+    <meta name="description"
+        content="Track all payments made to your account. Bilingual support in Hindi and English." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- Tricolor Bar -->
+    <div class="tricolor-bar"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-emblem">
+                    <span class="logo-emblem-text">&#8377;</span>
+                </div>
+                <div>
+                    <h1 class="logo-title" data-en="Payment Tracker" data-hi="भुगतान ट्रैकर">भुगतान ट्रैकर</h1>
+                    <p class="logo-sub" data-en="Your Account Records" data-hi="आपके खाते के रिकॉर्ड">आपके खाते के
+                        रिकॉर्ड</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="lang-toggle" id="langToggle" title="Switch Language">
+                    <span class="lang-option" id="langEN">EN</span>
+                    <span class="lang-divider">|</span>
+                    <span class="lang-option active" id="langHI">हिं</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-card">
+            <div class="stat-icon">N</div>
+            <div>
+                <div class="stat-value" id="totalCount">0</div>
+                <div class="stat-label" data-en="Total Payments" data-hi="कुल भुगतान">कुल भुगतान</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">&#8377;</div>
+            <div>
+                <div class="stat-value" id="totalAmount">&#8377;0</div>
+                <div class="stat-label" data-en="Total Amount" data-hi="कुल राशि">कुल राशि</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Add Payment Form -->
+        <section class="form-section">
+            <div class="section-header">
+                <div class="section-icon">+</div>
+                <h2 data-en="Add New Payment" data-hi="नया भुगतान जोड़ें">नया भुगतान जोड़ें</h2>
+            </div>
+
+            <form id="paymentForm" class="payment-form" novalidate>
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="payerName" data-en="Name *" data-hi="नाम *">नाम *</label>
+                        <input type="text" id="payerName" placeholder="" required autocomplete="name" />
+                        <span class="field-hint" data-en="Enter full name" data-hi="पूरा नाम दर्ज करें">पूरा नाम दर्ज
+                            करें</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobileNo" data-en="Mobile Number *" data-hi="मोबाइल नंबर *">मोबाइल नंबर *</label>
+                        <div class="input-with-prefix">
+                            <span class="prefix">+91</span>
+                            <input type="tel" id="mobileNo" placeholder="" maxlength="10" required
+                                pattern="[0-9]{10}" />
+                        </div>
+                        <span class="field-hint" data-en="10-digit mobile number" data-hi="10 अंकों का मोबाइल नंबर">10
+                            अंकों का मोबाइल नंबर</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount" data-en="Amount (Rs.) *" data-hi="राशि (रु.) *">राशि (रु.) *</label>
+                        <input type="number" id="amount" placeholder="" min="1" required />
+                        <span class="field-hint" data-en="Enter payment amount in rupees"
+                            data-hi="रुपयों में भुगतान राशि दर्ज करें">रुपयों में भुगतान राशि दर्ज करें</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentDate" data-en="Payment Month *" data-hi="भुगतान का महीना *">भुगतान का महीना
+                            *</label>
+                        <input type="month" id="paymentDate" required />
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label data-en="Payment Screenshot" data-hi="भुगतान का स्क्रीनशॉट">भुगतान का स्क्रीनशॉट</label>
+                        <div class="upload-zone" id="uploadZone">
+                            <input type="file" id="screenshotInput" accept="image/*" style="display:none" />
+                            <div class="upload-content" id="uploadContent">
+                                <div class="upload-icon">[IMG]</div>
+                                <p class="upload-title" data-en="Click or Drag to Upload Screenshot"
+                                    data-hi="स्क्रीनशॉट अपलोड करने के लिए क्लिक करें या खींचें">स्क्रीनशॉट अपलोड करने के
+                                    लिए क्लिक करें या खींचें</p>
+                                <p class="upload-sub" data-en="Supports JPG, PNG, WebP (Max 5MB)"
+                                    data-hi="JPG, PNG, WebP समर्थित (अधिकतम 5MB)">JPG, PNG, WebP समर्थित (अधिकतम 5MB)
+                                </p>
+                            </div>
+                            <div class="upload-preview" id="uploadPreview" style="display:none">
+                                <img id="previewImg" src="" alt="Preview" />
+                                <button type="button" class="remove-img" id="removeImg">X</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span data-en="Save Payment" data-hi="भुगतान सहेजें">भुगतान सहेजें</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Records Section -->
+        <section class="records-section">
+            <div class="section-header">
+                <div class="section-icon">R</div>
+                <h2 data-en="Payment Records" data-hi="भुगतान रिकॉर्ड">भुगतान रिकॉर्ड</h2>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <span class="search-icon">&#128269;</span>
+                        <input type="text" id="searchInput" placeholder="Search..." />
+                    </div>
+
+                    <button class="btn btn-export" id="exportBtn">
+                        <span data-en="Export CSV" data-hi="CSV डाउनलोड">CSV डाउनलोड</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Month Filter Bar -->
+            <div class="month-filter-bar">
+                <div class="month-filter-left">
+                    <span class="filter-label" data-en="Filter by Month:" data-hi="महीने के अनुसार:">महीने के
+                        अनुसार:</span>
+                    <select id="filterMonth">
+                        <option value="" data-en="All Months" data-hi="सभी महीने">सभी महीने</option>
+                        <option value="01" data-en="January" data-hi="जनवरी">January</option>
+                        <option value="02" data-en="February" data-hi="फ़रवरी">February</option>
+                        <option value="03" data-en="March" data-hi="मार्च">March</option>
+                        <option value="04" data-en="April" data-hi="अप्रैल">April</option>
+                        <option value="05" data-en="May" data-hi="मई">May</option>
+                        <option value="06" data-en="June" data-hi="जून">June</option>
+                        <option value="07" data-en="July" data-hi="जुलाई">July</option>
+                        <option value="08" data-en="August" data-hi="अगस्त">August</option>
+                        <option value="09" data-en="September" data-hi="सितंबर">September</option>
+                        <option value="10" data-en="October" data-hi="अक्टूबर">October</option>
+                        <option value="11" data-en="November" data-hi="नवंबर">November</option>
+                        <option value="12" data-en="December" data-hi="दिसंबर">December</option>
+                    </select>
+                    <select id="filterYear" title="Year"></select>
+                    <button class="btn-clear-filter" id="clearFilterBtn" data-en="Show All" data-hi="सब दिखाएं">सब
+                        दिखाएं</button>
+                </div>
+                <div class="month-summary" id="monthSummary" style="display:none">
+                    <span id="monthSummaryText"></span>
+                </div>
+            </div>
+
+            <div class="records-container" id="recordsContainer">
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">---</div>
+                    <p class="empty-title" data-en="No payments recorded yet" data-hi="अभी तक कोई भुगतान दर्ज नहीं">अभी
+                        तक कोई भुगतान दर्ज नहीं</p>
+                    <p class="empty-sub" data-en="Add your first payment using the form above"
+                        data-hi="ऊपर दिए गए फ़ॉर्म का उपयोग करके पहला भुगतान जोड़ें">ऊपर दिए गए फ़ॉर्म का उपयोग करके
+                        पहला भुगतान जोड़ें</p>
+                </div>
+                <div class="records-grid" id="recordsGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Screenshot Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">X</button>
+            <img id="modalImg" src="" alt="Payment Screenshot" />
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
